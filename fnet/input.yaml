@@ -1,0 +1,30 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+type: object
+properties:
+  dir:
+    type: string
+    description: Directory to start search from; defaults to current directory
+  pattern:
+    type: [string, array]
+    description: Pattern(s) to match files against; must be a string or an array of strings
+  nodir:
+    type: boolean
+    description: If true, only files are matched, no directories
+  dot:
+    type: boolean
+    description: If true, dot-files are included in matches
+  ignore:
+    type: [string, array]
+    description: Patterns to ignore during file matching
+  absolute:
+    type: boolean
+    description: If true, returns absolute paths
+  matchBase:
+    type: boolean
+    description: If true, patterns without slashes match against the basename of the path
+  follow:
+    type: boolean
+    description: If true, follows symlinked directories
+required:
+  - pattern
+additionalProperties: false
