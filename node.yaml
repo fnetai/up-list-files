@@ -7,5 +7,6 @@ s::repo.url: https://gitlab.com/fnetai/up-list-files.git
 input: g::file://fnet/input.yaml
 
 features:
+  dts: true
   app: false
   iife: false
