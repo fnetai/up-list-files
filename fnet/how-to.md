@@ -1,76 +1,86 @@
-# Developer Guide for @fnet/up-list-files
+# Developer Guide for `@fnet/up-list-files`
 
 ## Overview
 
-`@fnet/up-list-files` is a Node.js library designed to help developers traverse directories to locate files based on specific patterns. This library effectively searches the current directory and its parent directories, finding files that match user-defined criteria. This function offers utility in scenarios such as configuration file discovery, log file aggregation, or any case where files need to be identified across a directory hierarchy.
+The `@fnet/up-list-files` library provides developers with an efficient way to list files in a directory using patterns, similar to the functionality offered by the `glob` package. The core feature of this library is its ability to find files within a directory tree that match a specified pattern, making it suitable for tasks like file management and search operations within a project.
 
 ## Installation
 
-You can install `@fnet/up-list-files` using either npm or yarn. Simply run one of the following commands in your project directory:
+To use the `@fnet/up-list-files` library in your project, you can install it via npm or yarn:
 
-```sh
+```bash
 npm install @fnet/up-list-files
 ```
 
-or
+Or, if you prefer using yarn:
 
-```sh
+```bash
 yarn add @fnet/up-list-files
 ```
 
 ## Usage
 
-To use the library, import the `index` function from `@fnet/up-list-files`. This function can be called with a set of options to locate files based on specified patterns. Ensure the pattern provided is relative to the directory in which the search begins.
-
-Here's a basic example to demonstrate usage:
+The library provides a default export function which can be called with a set of options to retrieve files matching certain criteria. Below is an example demonstrating a typical usage scenario:
 
 ```javascript
-import searchFiles from '@fnet/up-list-files';
+import listFiles from '@fnet/up-list-files';
 
-async function findFiles() {
+// Optionally specify your directory
+const directoryPath = '/path/to/start';
+
+(async () => {
   try {
-    const files = await searchFiles({
-      pattern: '*.config.js',
-      nodir: true,
-      dot: true
+    const files = await listFiles({
+      dir: directoryPath,
+      pattern: '**/*.js', // Pattern to match JavaScript files
+      nodir: true,        // Ignore directories
+      dot: true,          // Include files starting with a dot
+      absolute: true,     // Return absolute paths
+      ignore: ['node_modules/**'], // Ignore the node_modules directory
     });
-    console.log('Found files:', files);
+
+    console.log('Files found:', files);
   } catch (error) {
-    console.error(error.message);
+    console.error('Error listing files:', error.message);
   }
-}
-
-findFiles();
+})();
 ```
-
-In this example, `searchFiles` looks for files ending in `.config.js`, including hidden (`dot`) files, and excludes directories (`nodir`) from the search results.
 
 ## Examples
 
-1. **Basic Pattern Search**: Look for all JavaScript files (`*.js`) in the current and parent directories, excluding directories from the results:
-   
-   ```javascript
-   const files = await searchFiles({ pattern: '*.js', nodir: true });
-   ```
+Here are some concise examples demonstrating the library's core functionality:
 
-2. **Ignore Files**: Search for JSON files while ignoring `node_modules`:
-   
-   ```javascript
-   const files = await searchFiles({
-     pattern: '*.json',
-     ignore: '**/node_modules/**'
-   });
-   ```
+### Example 1: List All JavaScript Files
 
-3. **Absolute Paths**: Return absolute file paths for matched files:
+```javascript
+const files = await listFiles({
+  pattern: '**/*.js' // Find all JavaScript files
+});
+console.log(files);
+```
 
-   ```javascript
-   const files = await searchFiles({
-     pattern: '*.md',
-     absolute: true
-   });
-   ```
+### Example 2: Exclude Specific Directories
 
-## Acknowledgement
+```javascript
+const files = await listFiles({
+  pattern: '**/*.css',         // Find all CSS files
+  ignore: ['dist/**', 'build/**'] // Exclude dist and build directories
+});
+console.log(files);
+```
 
-`@fnet/up-list-files` internally uses the argument structure of the `glob` package for pattern matching semantics, allowing for flexible file lookup patterns familiar to many developers accustomed to shell or glob syntax.
+### Example 3: Including Hidden Files
+
+```javascript
+const files = await listFiles({
+  pattern: '**/*.*',
+  dot: true // Include hidden files (dotfiles)
+});
+console.log(files);
+```
+
+## Acknowledgment
+
+The functionality of `@fnet/up-list-files` aligns closely with the `glob` npm package's pattern options, providing familiar and flexible usage for those already acquainted with `glob`-style patterns.
+
+By using this guide, developers can effectively incorporate `@fnet/up-list-files` into their projects to streamline file manipulation tasks.

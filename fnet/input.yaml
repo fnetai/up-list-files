@@ -3,28 +3,41 @@ type: object
 properties:
   dir:
     type: string
-    description: Directory to start search from; defaults to current directory
+    description: "The directory to search within. Defaults to the script's directory."
   pattern:
-    type: [string, array]
-    description: Pattern(s) to match files against; must be a string or an array of strings
+    type:
+      - string
+      - array
+    items:
+      type: string
+    description: "A pattern or an array of patterns to match files against. Must be relative paths."
   nodir:
     type: boolean
-    description: If true, only files are matched, no directories
+    description: "If set to true, excludes directories from matches."
+    default: false
   dot:
     type: boolean
-    description: If true, dot-files are included in matches
-  ignore:
-    type: [string, array]
-    description: Patterns to ignore during file matching
+    description: "If set to true, matches files starting with a dot."
+    default: false
   absolute:
     type: boolean
-    description: If true, returns absolute paths
-  matchBase:
-    type: boolean
-    description: If true, patterns without slashes match against the basename of the path
+    description: "If set to true, returns absolute paths."
+    default: true
+  ignore:
+    type:
+      - array
+      - string
+    items:
+      type: string
+    description: "Patterns to exclude from the matches."
+    default: []
   follow:
     type: boolean
-    description: If true, follows symlinked directories
+    description: "If set to true, follows symbolic links."
+    default: false
+  matchBase:
+    type: boolean
+    description: "If true, matches patterns against the basename."
+    default: false
 required:
   - pattern
-additionalProperties: false

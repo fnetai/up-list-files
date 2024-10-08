@@ -1,17 +1,23 @@
 # @fnet/up-list-files
 
-The `@fnet/up-list-files` project is a utility designed to help users locate files across the current directory and all its parent directories. The core functionality revolves around searching for files that match a specified pattern, using the familiar structure of arguments that is similar to the 'glob' npm package.
+## Introduction
+
+@fnet/up-list-files is a utility designed to simplify the process of searching for files within a directory structure. It enhances file search by utilizing specified patterns, providing users with a flexible tool to locate files efficiently. This project is particularly useful for developers or individuals needing to organize or manipulate files based on specific search criteria.
 
 ## How It Works
 
-This utility operates by recursively traversing upwards through the directory hierarchy, starting from a specified directory (or the directory where the script is executed by default). By using a specified pattern, the utility searches for matching files in each directory until it reaches the root directory. The search is performed using the `@fnet/list-files` function, which executes the file matching according to the given pattern and options.
+The utility operates by traversing a directory to find files that match a given pattern. Users can specify various options, such as whether to include directories in the results, handle hidden files, or provide results as absolute paths. By integrating with the `@fnet/list-files` module, it efficiently lists files by following the user-defined criteria in the search parameters.
 
 ## Key Features
 
-- **Pattern Matching:** Allows for flexible file searching using patterns, similar to the ones used in 'glob'.
-- **Recursive Directory Search:** Automatically moves up through parent directories to find files.
-- **Multiple Options:** Supports various options like ignoring directories, considering hidden files, and more, to refine the search.
+- **Pattern-Based Search**: Users can specify search patterns to locate files matching specific criteria.
+- **Directory Control**: Option to include or exclude directories from the search results.
+- **Hidden Files Handling**: Flexibility to include dotfiles (hidden files) in the search.
+- **Absolute Paths**: Option to return file paths as absolute rather than relative paths.
+- **Ignore Patterns**: Ability to exclude certain files or directories from the results using ignore patterns.
+- **Directory Traversal**: Automatically traverses up directory levels if the pattern isn't found in the current directory.
+- **Links Handling**: Supports following symbolic links if required.
 
 ## Conclusion
 
-`@fnet/up-list-files` is a straightforward utility tool for users who need to efficiently search for files across directory levels. With its simple pattern-based search and directory traversal, it offers a practical solution for file-finding tasks without unnecessary complexity.
+@fnet/up-list-files is a practical tool for conducting file searches within a directory based on specific patterns and criteria. It offers a straightforward way to manage and locate files without unnecessary complexity, making it a handy utility for file organization tasks.
