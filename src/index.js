@@ -2,9 +2,18 @@ import path from 'node:path';
 import listFiles from '@fnet/list-files';
 
 // @ai: Parameters are same as 'glob' nmp package. So we can use the same documentation.
-export default ({ dir, pattern, nodir = false, dot = true, absolute = true, ignore = [], follow = false, matchBase = false }) => {
+export default ({ dir,
+  pattern = ["*"],
+  nodir = false,
+  dot = true,
+  absolute = true,
+  ignore = [],
+  follow = false,
+  matchBase = false,
+  verbose = false }) => {
 
   dir = dir || process.cwd();
+  dir = path.resolve(dir);
 
   if (!pattern) {
     throw new Error('A pattern must be provided.');
@@ -26,11 +35,14 @@ export default ({ dir, pattern, nodir = false, dot = true, absolute = true, igno
     throw new Error('The pattern must be a string or an array of strings.');
   }
 
-  let currentDir = path.resolve(dir);
+  let currentDir = dir;
 
   // let ignoreList = Array.isArray(ignore) ? [...ignore] : [ignore];
 
   while (currentDir !== path.parse(currentDir).root) {
+    
+    if(verbose) console.log(`Searching in ${currentDir}`);
+
     // Use @fnet/list-files to list files based on the pattern
     const files = listFiles({
       dir: currentDir,

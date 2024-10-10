@@ -3,39 +3,42 @@ type: object
 properties:
   dir:
     type: string
-    description: "The directory to start searching from. Default is the current working directory."
+    description: "The directory to start searching from. Defaults to the current working directory."
   pattern:
-    anyOf:
-      - type: string
-      - type: array
-        items:
-          type: string
-    description: "A pattern or an array of patterns to match files against."
+    type:
+      - string
+      - array
+    items:
+      type: string
+    description: "A glob pattern or array of patterns to match files against. Patterns must be relative paths."
+    default: ["*"]
   nodir:
     type: boolean
-    description: "If true, matches files only, not directories."
+    description: "If true, directories will not be matched. Defaults to false."
     default: false
   dot:
     type: boolean
-    description: "If true, files beginning with a '.' are matched."
+    description: "If true, dotfiles will be matched. Defaults to true."
     default: true
   absolute:
     type: boolean
-    description: "If true, absolute paths are returned."
+    description: "Return absolute paths for matched files. Defaults to true."
     default: true
   ignore:
     type: array
     items:
       type: string
-    description: "An array of patterns to exclude matches."
+    description: "Array of glob patterns to exclude files from matching. Defaults to an empty array."
     default: []
   follow:
     type: boolean
-    description: "If true, symbolic links are followed."
+    description: "If true, symbolic links will be followed. Defaults to false."
     default: false
   matchBase:
     type: boolean
-    description: "If true, patterns match against the basename portion of the path."
+    description: "If true, patterns without slashes will match against the basename. Defaults to false."
     default: false
-required:
-  - pattern
+  verbose:
+    type: boolean
+    description: "If true, logs the current directory being searched. Defaults to false."
+    default: false
