@@ -1,11 +1,11 @@
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import listFiles from '@fnet/list-files';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
 // @ai: Parameters are same as 'glob' nmp package. So we can use the same documentation.
-export default ({ dir = __dirname, pattern, nodir = false, dot = true, absolute = true, ignore = [], follow = false, matchBase = false }) => {
+export default ({ dir, pattern, nodir = false, dot = true, absolute = true, ignore = [], follow = false, matchBase = false }) => {
+
+  dir = dir || process.cwd();
+
   if (!pattern) {
     throw new Error('A pattern must be provided.');
   }
@@ -27,7 +27,7 @@ export default ({ dir = __dirname, pattern, nodir = false, dot = true, absolute 
   }
 
   let currentDir = path.resolve(dir);
-  
+
   // let ignoreList = Array.isArray(ignore) ? [...ignore] : [ignore];
 
   while (currentDir !== path.parse(currentDir).root) {

@@ -3,8 +3,7 @@ type: object
 properties:
   dir:
     type: string
-    description: "The directory to start searching from."
-    default: "__dirname"
+    description: "The directory to start searching from. Default is the current working directory."
   pattern:
     anyOf:
       - type: string
