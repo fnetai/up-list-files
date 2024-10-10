@@ -5,7 +5,7 @@ import listFiles from '@fnet/list-files';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // @ai: Parameters are same as 'glob' nmp package. So we can use the same documentation.
-export default async ({ dir = __dirname, pattern, nodir = false, dot = false, absolute = true, ignore = [], follow = false, matchBase = false }) => {
+export default ({ dir = __dirname, pattern, nodir = false, dot = true, absolute = true, ignore = [], follow = false, matchBase = false }) => {
   if (!pattern) {
     throw new Error('A pattern must be provided.');
   }
@@ -26,7 +26,8 @@ export default async ({ dir = __dirname, pattern, nodir = false, dot = false, ab
     throw new Error('The pattern must be a string or an array of strings.');
   }
 
-  let currentDir = dir;
+  let currentDir = path.resolve(dir);
+  
   // let ignoreList = Array.isArray(ignore) ? [...ignore] : [ignore];
 
   while (currentDir !== path.parse(currentDir).root) {
