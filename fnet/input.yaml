@@ -23,7 +23,7 @@ properties:
   absolute:
     type: boolean
     description: "Return absolute paths for matched files. Defaults to true."
-    default: true
+    default: false
   ignore:
     type: array
     items:

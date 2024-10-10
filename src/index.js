@@ -6,7 +6,7 @@ export default ({ dir,
   pattern = ["*"],
   nodir = false,
   dot = true,
-  absolute = true,
+  absolute = false,
   ignore = [],
   follow = false,
   matchBase = false,
@@ -40,8 +40,8 @@ export default ({ dir,
   // let ignoreList = Array.isArray(ignore) ? [...ignore] : [ignore];
 
   while (currentDir !== path.parse(currentDir).root) {
-    
-    if(verbose) console.log(`Searching in ${currentDir}`);
+
+    if (verbose) console.log(`Searching in ${currentDir}`);
 
     // Use @fnet/list-files to list files based on the pattern
     const files = listFiles({
@@ -57,7 +57,10 @@ export default ({ dir,
 
     // If files are found, return them
     if (files.length > 0) {
-      return files;
+      if (!absolute) {
+        return files.map(file => path.join(path.relative(dir, currentDir),file));
+      }
+      else return files;
     }
 
     // Add the current directory to the ignore list
