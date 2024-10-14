@@ -2,78 +2,108 @@
 
 ## Overview
 
-The `@fnet/up-list-files` library is a simple tool designed for developers who need to search for files in their directory structure by matching specific patterns. Its core functionality revolves around allowing users to locate files based on flexible criteria, making file management tasks more convenient and efficient. Developers can utilize this public API to perform file searches with various options such as filtering by pattern, excluding directories, and more.
+The `@fnet/up-list-files` library is a utility designed to help developers efficiently search and list files within a directory structure. By leveraging pattern matching similar to the `glob` package, it allows developers to specify patterns to find files, with options to control visibility, recursion, and path formats. This makes it ideal for any node.js project that requires file traversal and discovery.
 
 ## Installation
 
-To install `@fnet/up-list-files`, use either npm or yarn. It's easy and straightforward:
+To include `@fnet/up-list-files` in your project, you can use either npm or yarn:
 
-Using npm:
-```sh
+```bash
 npm install @fnet/up-list-files
 ```
 
-Using yarn:
-```sh
+or
+
+```bash
 yarn add @fnet/up-list-files
 ```
 
 ## Usage
 
-Here's a basic example of how to use the library in a real-world scenario to find files in a directory according to specific patterns:
+The main function provided by the library is the `index` function, which is used to list files in a directory structure based on specified patterns and options.
+
+### Basic Usage
+
+To utilize the library, you will need to import it and then call the `index` function with the desired parameters. Here’s an example:
 
 ```javascript
 import listFiles from '@fnet/up-list-files';
 
-const files = listFiles({
-  dir: './src',           // Directory to search in
-  pattern: ['*.js'],      // File patterns to match
-  nodir: true,            // Exclude directories in results
-  dot: false,             // Exclude dotfiles
-  absolute: true,         // Return absolute paths
-  ignore: ['node_modules/**'],  // Patterns to ignore
-  verbose: true           // Enable logging
-});
+const options = {
+  dir: './src',            // Directory to start searching
+  pattern: ['*.js'],       // Pattern to match files
+  nodir: true,             // Do not include directories in results
+  dot: true,               // Include dotfiles
+  absolute: false,         // Return relative paths
+  ignore: ['node_modules'],// Ignore specific paths
+};
 
-console.log('Found files:', files);
+const files = listFiles(options);
+
+console.log(files);
+```
+
+### Advanced Usage
+
+For more specific needs, such as searching beyond the initial directory or requiring verbose logs during the file search, adjust the options as necessary:
+
+```javascript
+const options = {
+  dir: './src',
+  pattern: ['*.js', '*.jsx'],
+  nodir: true,
+  dot: true,
+  absolute: true,        // Return absolute paths
+  ignore: ['node_modules'],
+  follow: true,          // Follow symbolic links
+  matchBase: true,       // Match patterns against the base name
+  verbose: true,         // Print directories as they are searched
+};
+
+const files = listFiles(options);
+
+files.forEach(file => {
+  console.log(`File found: ${file}`);
+});
 ```
 
 ## Examples
 
-Below are some examples showcasing typical use cases for the library:
+Here are some scenarios showing how `@fnet/up-list-files` can be used:
 
-1. **Find All JavaScript Files**:
-   ```javascript
-   const jsFiles = listFiles({
-     dir: './project',
-     pattern: ['**/*.js'],
-     nodir: true
-   });
-   console.log('JavaScript Files:', jsFiles);
-   ```
+**Example 1: Getting JavaScript files in a directory**
 
-2. **Include Hidden Files**:
-   ```javascript
-   const allFiles = listFiles({
-     dir: './config',
-     pattern: ['*'],
-     dot: true
-   });
-   console.log('All Files Including Hidden:', allFiles);
-   ```
+```javascript
+const jsFiles = listFiles({
+  dir: './lib',
+  pattern: ['*.js'],
+});
+console.log(jsFiles);
+```
 
-3. **Ignore Specific Directories**:
-   ```javascript
-   const srcFiles = listFiles({
-     dir: './app',
-     pattern: ['**/*.ts'],
-     ignore: ['dist/**', 'node_modules/**']
-   });
-   console.log('Source Files:', srcFiles);
-   ```
+**Example 2: Including dotfiles and searching recursively**
 
-Each example demonstrates how you can adjust the parameters to suit your needs, making the library flexible for various file searching and organization tasks.
+```javascript
+const dotAndJsFiles = listFiles({
+  dir: './app',
+  pattern: ['*.js', '.*'],
+  dot: true,
+  follow: true,
+});
+console.log(dotAndJsFiles);
+```
+
+**Example 3: Ignoring specific directories**
+
+```javascript
+const filesExcludingNodeModules = listFiles({
+  dir: './project',
+  pattern: ['*'],
+  ignore: ['node_modules', 'dist'],
+});
+console.log(filesExcludingNodeModules);
+```
 
 ## Acknowledgement
 
-We extend our gratitude to any contributors who have helped develop and maintain this library, ensuring that it meets the needs of developers efficiently.
+This project builds upon concepts inspired by file pattern matching utilities and open-source software practices. We acknowledge contributions from the Node.js community in enhancing file system navigation capabilities.

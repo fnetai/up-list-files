@@ -12,12 +12,9 @@ export default ({ dir,
   matchBase = false,
   verbose = false }) => {
 
+  // If no directory is provided, use the current working directory
   dir = dir || process.cwd();
   dir = path.resolve(dir);
-
-  if (!pattern) {
-    throw new Error('A pattern must be provided.');
-  }
 
   // If pattern is an array, ensure all elements are relative paths
   if (Array.isArray(pattern)) {
@@ -36,8 +33,6 @@ export default ({ dir,
   }
 
   let currentDir = dir;
-
-  // let ignoreList = Array.isArray(ignore) ? [...ignore] : [ignore];
 
   while (currentDir !== path.parse(currentDir).root) {
 
@@ -58,14 +53,10 @@ export default ({ dir,
     // If files are found, return them
     if (files.length > 0) {
       if (!absolute) {
-        return files.map(file => path.join(path.relative(dir, currentDir),file));
+        return files.map(file => path.join(path.relative(dir, currentDir), file));
       }
       else return files;
     }
-
-    // Add the current directory to the ignore list
-    // ignoreList.push(`${currentDir}/**`);
-    // ignoreList = Array.isArray(ignore) ? [...ignore, `${currentDir}/**`] : [ignore, `${currentDir}/**`];
 
     // Move up one directory level
     currentDir = path.dirname(currentDir);

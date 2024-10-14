@@ -3,42 +3,42 @@ type: object
 properties:
   dir:
     type: string
-    description: "The directory to start searching from. Defaults to the current working directory."
+    description: Path to the directory where the search will start.
   pattern:
-    type:
-      - string
-      - array
-    items:
-      type: string
-    description: "A glob pattern or array of patterns to match files against. Patterns must be relative paths."
+    oneOf:
+      - type: string
+      - type: array
+        items:
+          type: string
+    description: Pattern(s) to match files against (relative paths only).
     default: ["*"]
   nodir:
     type: boolean
-    description: "If true, directories will not be matched. Defaults to false."
+    description: If true, directories will not be matched.
     default: false
   dot:
     type: boolean
-    description: "If true, dotfiles will be matched. Defaults to true."
+    description: If true, dotfiles are matched.
     default: true
   absolute:
     type: boolean
-    description: "Return absolute paths for matched files. Defaults to true."
+    description: If true, returns absolute paths.
     default: false
   ignore:
     type: array
     items:
       type: string
-    description: "Array of glob patterns to exclude files from matching. Defaults to an empty array."
+    description: Patterns to ignore.
     default: []
   follow:
     type: boolean
-    description: "If true, symbolic links will be followed. Defaults to false."
+    description: If true, follows symbolic links.
     default: false
   matchBase:
     type: boolean
-    description: "If true, patterns without slashes will match against the basename. Defaults to false."
+    description: If true, matches patterns against filenames only.
     default: false
   verbose:
     type: boolean
-    description: "If true, logs the current directory being searched. Defaults to false."
+    description: If true, logs search progress.
     default: false
