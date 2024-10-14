@@ -3,42 +3,48 @@ type: object
 properties:
   dir:
     type: string
-    description: Path to the directory where the search will start.
+    description: "The directory to search in. Defaults to current working directory if not provided."
   pattern:
     oneOf:
       - type: string
+        description: "Glob pattern to match filenames, must be a relative path."
       - type: array
         items:
           type: string
-    description: Pattern(s) to match files against (relative paths only).
+          description: "An array of glob patterns to match filenames, all must be relative paths."
     default: ["*"]
+    description: "Pattern(s) to search for."
   nodir:
     type: boolean
-    description: If true, directories will not be matched.
     default: false
+    description: "When true, excludes directories from the results."
   dot:
     type: boolean
-    description: If true, dotfiles are matched.
     default: true
+    description: "Include dotfiles in matching."
   absolute:
     type: boolean
-    description: If true, returns absolute paths.
     default: false
+    description: "When true, the results include absolute paths."
   ignore:
-    type: array
-    items:
-      type: string
-    description: Patterns to ignore.
-    default: []
+    oneOf:
+      - type: string
+        description: "Pattern to ignore."
+      - type: array
+        items:
+          type: string
+          description: "An array of patterns to ignore."
+    description: "Pattern(s) to ignore during search."
   follow:
     type: boolean
-    description: If true, follows symbolic links.
     default: false
+    description: "When true, follows symbolic links."
   matchBase:
     type: boolean
-    description: If true, matches patterns against filenames only.
     default: false
+    description: "When true, performs matching based on the basename of the file."
   verbose:
     type: boolean
-    description: If true, logs search progress.
     default: false
+    description: "When true, enables verbose logging of the search process."
+required: []

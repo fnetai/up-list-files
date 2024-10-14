@@ -3,11 +3,11 @@ import listFiles from '@fnet/list-files';
 
 // @ai: Parameters are same as 'glob' nmp package. So we can use the same documentation.
 export default ({ dir,
-  pattern = ["*"],
+  pattern = ["*"], // string | string[]
   nodir = false,
   dot = true,
   absolute = false,
-  ignore = [],
+  ignore , // string | string[]
   follow = false,
   matchBase = false,
   verbose = false }) => {
