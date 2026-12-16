@@ -2,7 +2,7 @@ name: up-list-files
 
 ai::name: "@fnet/up-list-files"
 npm::author: "Gultekin Boyraz <gultekinboyraz@gmail.com>"
-s::repo.url: https://gitlab.com/fnetai/up-list-files.git
+s::repo.url: https://github.com/fnetai/up-list-files.git
 
 input: g::file://fnet/input.yaml
 
