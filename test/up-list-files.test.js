@@ -2,7 +2,7 @@ import { test, expect, afterAll } from 'bun:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import upListFiles from '../.workspace/dist/default/esm/index.js';
+import upListFiles from '../.workspace/bun/dist/default/esm/index.js';
 
 const ROOT = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'fnet-up-list-files-test-')));
 afterAll(() => fs.rmSync(ROOT, { recursive: true, force: true }));
