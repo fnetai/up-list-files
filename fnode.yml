@@ -10,3 +10,4 @@ features:
   dts: true
   app: false
   iife: false
+  cjs: true
